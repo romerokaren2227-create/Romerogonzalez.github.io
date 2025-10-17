@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulación del DOM</title>
+    <style>
+        .caja {
+            width: 100px;
+            height: 100px;
+            background-color: rgb(132, 23, 196);
+            margin: 10px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 id="titulo">Manipulación de DOM</h1>
+
+    <div class="caja"></div>
+    <div class="caja"></div>
+    <div class="caja"></div>
+
+    <button id="cambiarTodo">Cambiar título y estilo de las cajas</button>
+
+    <script>
+        // Selecciona el botón
+        const boton = document.getElementById("cambiarTodo");
+
+        boton.addEventListener("click", function () {
+            // Cambiar el texto del título usando getElementById
+            const titulo = document.getElementById("titulo");
+            titulo.textContent = "¡Título modificado con JavaScript!";
+
+            // Seleccionar todas las cajas con getElementsByClassName
+            const cajas = document.getElementsByClassName("caja");
+
+            // Recorrer las cajas con un bucle for
+            for (let i = 0; i < cajas.length; i++) {
+                cajas[i].style.backgroundColor = "lightblue";
+                cajas[i].style.border = "3px solid navy";
+                cajas[i].style.borderRadius = "10px";
+            }
+        });
+    </script>
+</body>
+
+</html>
